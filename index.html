@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NASIRLI · 4K 120 FPS Media Studiya</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-main: #090314;
+      --card-bg: rgba(20, 9, 42, 0.8);
+      --primary-accent: #8B2CF5;
+      --secondary-glow: #EC4899;
+      --highlight: #D946EF;
+      --text-main: #FFFFFF;
+      --text-muted: #C4B5FD;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .nasirli-panel {
+      background-color: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(217, 70, 239, 0.4);
+      box-shadow: 0 0 25px rgba(139, 44, 245, 0.25);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    .nasirli-panel:hover {
+      transform: translateY(-2px);
+      border-color: rgba(236, 72, 153, 0.65);
+      box-shadow: 0 10px 28px rgba(139, 44, 245, 0.3), 0 0 18px rgba(236, 72, 153, 0.2);
+    }
+
+    .nasirli-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #8B2CF5 0%, #EC4899 100%);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .nasirli-btn:hover {
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.7);
+      filter: brightness(1.06);
+    }
+
+    .nasirli-btn:active {
+      transform: scale(0.98);
+    }
+
+    .nasirli-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.26), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.5s ease;
+    }
+
+    .nasirli-btn:hover::after {
+      left: 140%;
+    }
+
+    .nasirli-tab-active {
+      background: linear-gradient(135deg, #8B2CF5 0%, #EC4899 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(217, 70, 239, 0.7);
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.55);
+      cursor: pointer;
+    }
+
+    .nasirli-tab-idle {
+      background-color: rgba(20, 9, 42, 0.8);
+      color: #C4B5FD;
+      border: 1px solid rgba(217, 70, 239, 0.4);
+      box-shadow: 0 0 25px rgba(139, 44, 245, 0.2);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    .nasirli-tab-idle:hover {
+      color: #FFFFFF;
+      border-color: #D946EF;
+    }
+
+    .nasirli-heading {
+      color: #FFFFFF;
+      text-shadow: 0 0 18px rgba(139, 44, 245, 0.65), 0 0 36px rgba(217, 70, 239, 0.3);
+    }
+
+    .nasirli-input {
+      background-color: rgba(9, 3, 20, 0.8);
+      color: #FFFFFF;
+      border: 1px solid rgba(217, 70, 239, 0.4);
+      box-shadow: inset 0 0 14px rgba(139, 44, 245, 0.18);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nasirli-input::placeholder {
+      color: #C4B5FD;
+      opacity: 0.75;
+    }
+
+    .nasirli-input:focus {
+      outline: none;
+      border-color: #D946EF;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.45);
+    }
+
+    .ambient-orb-top {
+      background: radial-gradient(circle, rgba(139, 44, 245, 0.45) 0%, rgba(217, 70, 239, 0.18) 50%, transparent 75%);
+      filter: blur(120px);
+    }
+
+    .ambient-orb-center {
+      background: radial-gradient(circle, rgba(236, 72, 153, 0.38) 0%, rgba(139, 44, 245, 0.2) 55%, transparent 75%);
+      filter: blur(120px);
+    }
+
+    .ambient-orb-right {
+      background: radial-gradient(circle, rgba(217, 70, 239, 0.35) 0%, rgba(139, 44, 245, 0.15) 60%, transparent 75%);
+      filter: blur(120px);
+    }
+
+    @keyframes modalPop {
+      from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .modal-anim {
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    input[type="range"].nasirli-slider {
+      accent-color: #EC4899;
+    }
+  </style>
+</head>
+<body class="min-h-screen relative p-4 md:p-8">
+
+  <div id="support-welcome-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#090314]/85 backdrop-blur-md">
+    <div class="modal-anim nasirli-panel w-full max-w-lg rounded-3xl p-6 md:p-8 space-y-5 border border-[#EC4899]/60">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-[#8B2CF5]/30 text-[#C4B5FD] border border-[#D946EF]/40 mb-2">
+            NASIRLI · DƏSTƏK MƏRKƏZİ
+          </span>
+          <h2 class="nasirli-heading text-2xl font-black">Xoş gəldiniz!</h2>
+          <p class="text-sm text-[#C4B5FD] mt-1">
+            Sayt sahibinin rəsmi sosial platforma hesabları:
+          </p>
+        </div>
+        <button type="button" onclick="closeSupportModal()" aria-label="Bağla" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#090314]/80 border border-[#D946EF]/40 text-[#C4B5FD] hover:text-white cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <a href="https://t.me/nasirli_support" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#090314]/85 border border-[#D946EF]/40 hover:border-[#EC4899] transition">
+          <div>
+            <div class="text-xs text-[#C4B5FD]">Telegram</div>
+            <div class="text-sm font-bold text-white">@nasirli_support</div>
+          </div>
+          <span class="text-xs font-bold text-[#D946EF]">Aç ↗</span>
+        </a>
+
+        <a href="https://instagram.com/nasirli.official" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#090314]/85 border border-[#D946EF]/40 hover:border-[#EC4899] transition">
+          <div>
+            <div class="text-xs text-[#C4B5FD]">Instagram</div>
+            <div class="text-sm font-bold text-white">@nasirli.official</div>
+          </div>
+          <span class="text-xs font-bold text-[#D946EF]">Aç ↗</span>
+        </a>
+
+        <a href="https://youtube.com/@nasirli" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#090314]/85 border border-[#D946EF]/40 hover:border-[#EC4899] transition">
+          <div>
+            <div class="text-xs text-[#C4B5FD]">YouTube</div>
+            <div class="text-sm font-bold text-white">@nasirli</div>
+          </div>
+          <span class="text-xs font-bold text-[#D946EF]">Aç ↗</span>
+        </a>
+
+        <a href="https://tiktok.com/@nasirli" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 rounded-2xl bg-[#090314]/85 border border-[#D946EF]/40 hover:border-[#EC4899] transition">
+          <div>
+            <div class="text-xs text-[#C4B5FD]">TikTok</div>
+            <div class="text-sm font-bold text-white">@nasirli</div>
+          </div>
+          <span class="text-xs font-bold text-[#D946EF]">Aç ↗</span>
+        </a>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-1">
+        <button type="button" onclick="closeSupportModal()" class="nasirli-btn px-6 py-2.5 rounded-xl text-sm font-bold">
+          Sayta Keç
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="ambient-orb-top absolute -top-32 left-1/4 w-[460px] h-[460px] rounded-full"></div>
+    <div class="ambient-orb-center absolute top-1/3 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full"></div>
+    <div class="ambient-orb-right absolute bottom-10 right-10 w-[420px] h-[420px] rounded-full"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto space-y-10">
+
+    <header class="nasirli-panel rounded-2xl px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl nasirli-btn flex items-center justify-center font-extrabold text-lg">
+          N
+        </div>
+        <div>
+          <div class="font-extrabold tracking-wider text-white text-base md:text-lg">NASIRLI</div>
+          <div class="text-xs text-[#C4B5FD]">4K · 120 FPS Studiya</div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+        <button type="button" onclick="openSupportModal()" class="nasirli-btn px-3.5 py-1.5 rounded-lg text-white">
+          Dəstək
+        </button>
+        <a href="#tools" class="px-3 py-1.5 rounded-lg border border-[#D946EF]/40 bg-[#14092A]/80 text-[#C4B5FD] hover:text-white transition">
+          Alətlər
+        </a>
+        <a href="#feedback" class="px-3 py-1.5 rounded-lg border border-[#D946EF]/40 bg-[#14092A]/80 text-[#C4B5FD] hover:text-white transition">
+          Əlaqə
+        </a>
+      </div>
+    </header>
+
+    <section class="nasirli-panel rounded-3xl p-6 md:p-10">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#8B2CF5]/25 text-[#C4B5FD] border border-[#D946EF]/40">
+          4K (3840×2160)
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#EC4899]/20 text-white border border-[#D946EF]/40">
+          120 FPS
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#14092A] text-[#C4B5FD] border border-[#D946EF]/40">
+          TikTok · YouTube · Instagram
+        </span>
+      </div>
+
+      <h1 class="nasirli-heading text-3xl md:text-5xl font-black tracking-tight mb-3">
+        NASIRLI
+      </h1>
+      <p class="text-[#C4B5FD] text-sm md:text-base max-w-2xl mb-7">
+        Platformanı seçin, linki yapışdırın — 4K və 120 FPS keyfiyyətlə hazırlayıb endirin.
+      </p>
+
+      <div class="flex flex-wrap gap-2.5 mb-5" id="platform-tabs">
+        <button type="button" onclick="selectPlatform('YouTube', this)" class="platform-tab nasirli-tab-active px-4 py-2 rounded-xl text-sm font-semibold">YouTube</button>
+        <button type="button" onclick="selectPlatform('TikTok', this)" class="platform-tab nasirli-tab-idle px-4 py-2 rounded-xl text-sm font-semibold">TikTok</button>
+        <button type="button" onclick="selectPlatform('Instagram', this)" class="platform-tab nasirli-tab-idle px-4 py-2 rounded-xl text-sm font-semibold">Instagram</button>
+        <button type="button" onclick="selectPlatform('Pinterest', this)" class="platform-tab nasirli-tab-idle px-4 py-2 rounded-xl text-sm font-semibold">Pinterest</button>
+        <button type="button" onclick="selectPlatform('Facebook', this)" class="platform-tab nasirli-tab-idle px-4 py-2 rounded-xl text-sm font-semibold">Facebook</button>
+      </div>
+
+      <div class="flex flex-col md:flex-row gap-3">
+        <input
+          type="text"
+          id="media-input"
+          placeholder="YouTube video linkini bura yapışdırın..."
+          class="nasirli-input flex-1 rounded-xl px-4 py-3.5 text-sm md:text-base"
+        />
+        <select id="quality-profile" class="nasirli-input rounded-xl px-4 py-3.5 text-sm md:text-base">
+          <option value="4k120" selected>4K (3840×2160) · 120 FPS</option>
+          <option value="max">Ən Yüksək Orijinal Keyfiyyət</option>
+          <option value="mp3">Audio · MP3</option>
+        </select>
+        <button type="button" onclick="processMedia()" id="process-btn" class="nasirli-btn px-6 py-3.5 rounded-xl text-sm font-bold">
+          4K 120 FPS Hazırla
+        </button>
+      </div>
+
+      <div id="process-status" class="mt-4 text-sm text-[#D946EF] font-medium"></div>
+    </section>
+
+    <section id="tools" class="space-y-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#D946EF]">4K & 120 FPS STUDIO</span>
+        <h2 class="nasirli-heading text-2xl md:text-3xl font-extrabold mt-1">Yüksək Keyfiyyət Modulları</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="nasirli-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-[#8B2CF5]/30 text-[#C4B5FD] border border-[#D946EF]/40 mb-3">
+              4K · 120 FPS
+            </span>
+            <h3 class="text-lg font-bold text-white mb-2">Ultra Frame 120</h3>
+            <p class="text-sm text-[#C4B5FD]">
+              Videonu 120 FPS kadr tezliyinə və 4K ölçüsünə hazırlayır.
+            </p>
+          </div>
+          <button type="button" onclick="selectPreset('4k120')" class="nasirli-btn mt-5 w-full py-2.5 rounded-xl text-sm font-bold">
+            4K 120 FPS Seç
+          </button>
+        </div>
+
+        <div class="nasirli-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-[#EC4899]/25 text-white border border-[#D946EF]/40 mb-3">
+              PAYLAŞIM
+            </span>
+            <h3 class="text-lg font-bold text-white mb-2">TikTok & Sosial Hazırlıq</h3>
+            <p class="text-sm text-[#C4B5FD]">
+              Hazırlanan faylı endirib TikTok və digər platformalarda paylaşın.
+            </p>
+          </div>
+          <button type="button" onclick="selectPreset('4k120')" class="nasirli-btn mt-5 w-full py-2.5 rounded-xl text-sm font-bold">
+            Profili Aktiv Et
+          </button>
+        </div>
+
+        <div class="nasirli-panel rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-md bg-[#D946EF]/25 text-white border border-[#D946EF]/40 mb-3">
+              MAX AUDIO
+            </span>
+            <h3 class="text-lg font-bold text-white mb-2">Təmiz Səs Çıxışı</h3>
+            <p class="text-sm text-[#C4B5FD]">
+              Yalnız yüksək keyfiyyətli MP3 səs faylı əldə edin.
+            </p>
+          </div>
+          <button type="button" onclick="selectPreset('mp3')" class="nasirli-btn mt-5 w-full py-2.5 rounded-xl text-sm font-bold">
+            MP3 Seç
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="nasirli-panel rounded-3xl p-6 md:p-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="nasirli-heading text-2xl font-extrabold">480p 24 FPS vs 4K 120 FPS</h2>
+        <span id="compare-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-[#8B2CF5]/30 text-white border border-[#D946EF]/40">
+          50 / 50
+        </span>
+      </div>
+      <input type="range" min="0" max="100" value="50" id="compare-range" class="nasirli-slider w-full cursor-pointer mt-2" />
+      <div class="flex justify-between text-xs font-semibold text-[#C4B5FD] mt-2">
+        <span>Standart (480p · 24 FPS)</span>
+        <span class="text-[#D946EF]">NASIRLI ULTRA (4K · 120 FPS)</span>
+      </div>
+    </section>
+
+    <section id="feedback" class="nasirli-panel rounded-3xl p-6 md:p-8">
+      <h2 class="nasirli-heading text-2xl font-extrabold mb-1">Şikayət və Təkliflər</h2>
+      <p class="text-sm text-[#C4B5FD] mb-5">Fikrinizi və ya xəta bildirişinizi yazın.</p>
+      <form onsubmit="submitFeedback(event)" class="space-y-4">
+        <textarea id="fb-text" rows="3" maxlength="1000" placeholder="Mesajınızı yazın..." class="nasirli-input w-full rounded-xl p-4 text-sm"></textarea>
+        <div class="flex items-center justify-between gap-4">
+          <span id="fb-status" class="text-xs font-semibold text-[#D946EF]"></span>
+          <button type="submit" class="nasirli-btn px-6 py-3 rounded-xl text-sm font-bold">Göndər</button>
+        </div>
+      </form>
+    </section>
+
+    <footer class="nasirli-panel rounded-2xl px-6 py-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#C4B5FD]">
+      <span>Bütün hüquqlar qorunur · NASIRLI © 2026</span>
+      <button type="button" onclick="openSupportModal()" class="nasirli-btn px-4 py-2 rounded-lg font-bold">
+        Sosial Hesablar & Dəstək
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    const BACKEND_URL = '';
+    let activePlatform = 'YouTube';
+
+    function openSupportModal() {
+      document.getElementById('support-welcome-modal').classList.remove('hidden');
+    }
+
+    function closeSupportModal() {
+      document.getElementById('support-welcome-modal').classList.add('hidden');
+    }
+
+    function selectPlatform(name, el) {
+      activePlatform = name;
+      document.querySelectorAll('.platform-tab').forEach(btn => {
+        btn.className = 'platform-tab nasirli-tab-idle px-4 py-2 rounded-xl text-sm font-semibold';
+      });
+      el.className = 'platform-tab nasirli-tab-active px-4 py-2 rounded-xl text-sm font-semibold';
+      document.getElementById('media-input').placeholder = `${name} video linkini bura yapışdırın...`;
+    }
+
+    function selectPreset(profile) {
+      document.getElementById('quality-profile').value = profile;
+      document.getElementById('process-status').innerText =
+        profile === '4k120'
+          ? '4K (3840×2160) · 120 FPS profili seçildi.'
+          : 'MP3 audio profili seçildi.';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function processMedia() {
+      const url = document.getElementById('media-input').value.trim();
+      const profile = document.getElementById('quality-profile').value;
+      const status = document.getElementById('process-status');
+      const btn = document.getElementById('process-btn');
+
+      if (!url) {
+        status.innerText = `Zəhmət olmasa ${activePlatform} üçün link daxil edin.`;
+        return;
+      }
+
+      if (!BACKEND_URL) {
+        status.innerText =
+          'Real 4K / 120 FPS emalı üçün server.js işlədilməli və BACKEND_URL təyin edilməlidir.';
+        return;
+      }
+
+      btn.disabled = true;
+      status.innerText = 'Media hazırlanır...';
+
+      try {
+        const res = await fetch(`${BACKEND_URL}/api/process`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, profile })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.downloadUrl) {
+          const fullLink = `${BACKEND_URL}${data.downloadUrl}`;
+          status.innerHTML = `Hazırdır: <a href="${fullLink}" download="${data.fileName}" class="underline font-bold text-white hover:text-[#EC4899]">Faylı Endir (${data.fileName})</a>`;
+        } else {
+          status.innerText = data.error || 'Emal zamanı xəta baş verdi.';
+        }
+      } catch {
+        status.innerText = 'Backend serverə qoşulmaq mümkün olmadı.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.getElementById('compare-range').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('compare-badge').innerText = `${v} / ${100 - v}`;
+    });
+
+    function submitFeedback(e) {
+      e.preventDefault();
+      const text = document.getElementById('fb-text').value.trim();
+      const status = document.getElementById('fb-status');
+      if (!text) {
+        status.innerText = 'Zəhmət olmasa mesaj yazın.';
+        return;
+      }
+      status.innerText = 'Mesajınız qeydə alındı.';
+      document.getElementById('fb-text').value = '';
+    }
+  </script>
+</body>
+</html>
