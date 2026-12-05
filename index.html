@@ -6,26 +6,30 @@
   <title>NASIRLI — 4K 60FPS Video Enhancer</title>
   <style>
     :root {
-      --bg: #09090b;
-      --card: #121216;
-      --border: #232329;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #00f2ea;
-      --accent2: #ff0050;
-      --green: #10b981;
+      --bg: #0b0710;
+      --card: #150d1e;
+      --border: #2d1a3d;
+      --text: #fdf4ff;
+      --muted: #c4b5fd;
+      --accent: #ff1e8a;
+      --accent2: #ff6ec7;
+      --accent-soft: rgba(255, 30, 138, 0.14);
+      --green: #34d399;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
 
     body {
-      background: radial-gradient(circle at top center, #16161f 0%, var(--bg) 65%);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 30, 138, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(255, 110, 199, 0.16) 0%, transparent 42%),
+        linear-gradient(180deg, #12081c 0%, var(--bg) 70%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 32px 16px;
+      padding: 34px 16px;
     }
 
     /* Header & 4-Dilli Animasiyalı Söz */
@@ -43,32 +47,33 @@
     }
 
     .brand {
-      font-size: 2.6rem;
+      font-size: 2.7rem;
       font-weight: 900;
       letter-spacing: 4px;
-      background: linear-gradient(90deg, #ffffff 30%, #a1a1aa 100%);
+      background: linear-gradient(90deg, #ffffff 15%, var(--accent2) 60%, var(--accent) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(255, 30, 138, 0.25);
     }
 
     .morph-wrap {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 185px;
+      min-width: 190px;
       height: 46px;
       padding: 4px 16px;
       border-radius: 12px;
-      background: rgba(0, 242, 234, 0.08);
-      border: 1px solid rgba(0, 242, 234, 0.3);
-      box-shadow: 0 0 24px rgba(0, 242, 234, 0.14);
+      background: rgba(255, 30, 138, 0.12);
+      border: 1px solid rgba(255, 110, 199, 0.45);
+      box-shadow: 0 0 26px rgba(255, 30, 138, 0.22);
     }
 
     .morph-word {
-      font-size: 1.35rem;
+      font-size: 1.32rem;
       font-weight: 800;
       letter-spacing: 2px;
-      background: linear-gradient(90deg, var(--accent), #7df9ff, var(--accent2));
+      background: linear-gradient(90deg, #ff85d0, var(--accent), #ff4da6);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       transition: opacity 0.42s ease, transform 0.42s ease, filter 0.42s ease;
@@ -96,13 +101,13 @@
     .badge-free {
       display: inline-block;
       margin-top: 10px;
-      padding: 4px 14px;
+      padding: 5px 14px;
       font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 1px;
-      color: var(--green);
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--accent2);
+      background: rgba(255, 30, 138, 0.12);
+      border: 1px solid rgba(255, 30, 138, 0.38);
       border-radius: 999px;
     }
 
@@ -112,25 +117,26 @@
       max-width: 820px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 35px rgba(255, 30, 138, 0.08);
     }
 
     /* Upload Dropzone */
     .dropzone {
-      border: 2px dashed #2e2e38;
+      border: 2px dashed rgba(255, 110, 199, 0.35);
       border-radius: 16px;
       padding: 48px 20px;
       text-align: center;
       cursor: pointer;
       transition: all 0.25s ease;
-      background: rgba(255, 255, 255, 0.015);
+      background: rgba(255, 30, 138, 0.03);
     }
 
     .dropzone:hover, .dropzone.dragover {
       border-color: var(--accent);
-      background: rgba(0, 242, 234, 0.04);
+      background: rgba(255, 30, 138, 0.09);
+      box-shadow: 0 0 24px rgba(255, 30, 138, 0.15);
     }
 
     .drop-icon { font-size: 2.3rem; margin-bottom: 10px; }
@@ -145,7 +151,7 @@
       position: relative;
       width: 100%;
       max-height: 460px;
-      background: #000;
+      background: #07040a;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
@@ -163,12 +169,12 @@
       font-size: 0.72rem;
       font-weight: 700;
       border-radius: 6px;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(11, 7, 16, 0.75);
       backdrop-filter: blur(6px);
       pointer-events: none;
     }
-    .label-left { left: 12px; color: #a1a1aa; border: 1px solid #333; }
-    .label-right { right: 12px; color: var(--accent); border: 1px solid rgba(0, 242, 234, 0.4); }
+    .label-left { left: 12px; color: #e9d5ff; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .label-right { right: 12px; color: var(--accent2); border: 1px solid rgba(255, 30, 138, 0.5); }
 
     /* Presets */
     .presets {
@@ -182,18 +188,18 @@
       padding: 7px 14px;
       font-size: 0.8rem;
       font-weight: 600;
-      border-radius: 8px;
-      background: #1b1b22;
-      color: #d4d4d8;
-      border: 1px solid #2c2c36;
+      border-radius: 9px;
+      background: #20122c;
+      color: #f5d0fe;
+      border: 1px solid #3b2052;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .preset-btn:hover, .preset-btn.active {
       border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(0, 242, 234, 0.08);
+      color: #ffffff;
+      background: linear-gradient(90deg, rgba(255, 30, 138, 0.28), rgba(255, 110, 199, 0.18));
     }
 
     /* Controls */
@@ -203,7 +209,7 @@
       gap: 16px;
       margin-top: 14px;
       padding: 18px;
-      background: #17171d;
+      background: #1c1028;
       border-radius: 14px;
       border: 1px solid var(--border);
     }
@@ -213,17 +219,17 @@
       justify-content: space-between;
       font-size: 0.82rem;
       font-weight: 600;
-      color: #d4d4d8;
+      color: #f3e8ff;
       margin-bottom: 8px;
     }
 
-    .control-item span { color: var(--accent); }
+    .control-item span { color: var(--accent2); }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
 
     .split-control {
       margin-top: 14px;
       padding: 12px 18px;
-      background: #17171d;
+      background: #1c1028;
       border-radius: 12px;
       border: 1px solid var(--border);
     }
@@ -240,19 +246,38 @@
       font-size: 0.95rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: linear-gradient(90deg, var(--accent), #00c8ff); color: #050507; }
-    .btn-secondary { background: #23232b; color: var(--text); border: 1px solid #32323d; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      color: #ffffff;
+      box-shadow: 0 8px 24px rgba(255, 30, 138, 0.3);
+    }
+    .btn-secondary {
+      background: #241432;
+      color: var(--text);
+      border: 1px solid #3f2357;
+    }
 
-    /* Progress */
+    /* Progress & Gallery Note */
     .progress-wrap { display: none; margin-top: 18px; }
-    .progress-bar-bg { width: 100%; height: 10px; background: #23232b; border-radius: 999px; overflow: hidden; }
+    .progress-bar-bg { width: 100%; height: 10px; background: #261436; border-radius: 999px; overflow: hidden; }
     .progress-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width 0.2s ease; }
     .status-text { margin-top: 8px; font-size: 0.84rem; color: var(--muted); text-align: center; }
+
+    .save-tip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 30, 138, 0.08);
+      border: 1px solid rgba(255, 110, 199, 0.22);
+      font-size: 0.79rem;
+      color: #e9d5ff;
+      line-height: 1.45;
+    }
 
     /* Footer - Yalnız Rəsmi TikTok Hesabın */
     .footer { margin-top: 28px; text-align: center; }
@@ -263,8 +288,8 @@
       gap: 9px;
       padding: 10px 20px;
       border-radius: 999px;
-      background: #141419;
-      border: 1px solid #292932;
+      background: #180d24;
+      border: 1px solid rgba(255, 110, 199, 0.32);
       color: var(--text);
       text-decoration: none;
       font-size: 0.88rem;
@@ -275,7 +300,7 @@
     .tiktok-link:hover {
       border-color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(0, 242, 234, 0.12);
+      box-shadow: 0 8px 22px rgba(255, 30, 138, 0.25);
     }
 
     .tiktok-dot {
@@ -296,7 +321,7 @@
       </div>
     </div>
     <p class="subtitle">4K 60FPS TikTok Anti-Compression & Ultra-Crisp Video Studiyası</p>
-    <span class="badge-free">100% ÖDƏNİŞSİZ • LİMİTSİZ • WATERMARK-SIZ</span>
+    <span class="badge-free">100% ÖDƏNİŞSİZ • LİMİTSİZ • SƏSLİ EXPORT</span>
   </div>
 
   <div class="container">
@@ -317,7 +342,7 @@
       <div class="split-control">
         <label style="display:flex; justify-content:space-between; font-size:0.82rem; margin-bottom:6px;">
           <span>Müqayisə Xətti (Əvvəl / Sonra)</span>
-          <span id="splitVal" style="color:var(--accent);">50%</span>
+          <span id="splitVal" style="color:var(--accent2);">50%</span>
         </label>
         <input type="range" id="splitSlider" min="0" max="100" value="50" />
       </div>
@@ -346,6 +371,10 @@
       <div class="actions">
         <button id="changeVideoBtn" class="btn btn-secondary">Başqa Video Seç</button>
         <button id="exportBtn" class="btn btn-primary">60FPS Yüksək Keyfiyyətlə Endir</button>
+      </div>
+
+      <div class="save-tip">
+        Qeyd: Brauzer üzərindən endirilən fayllar cihazın <strong>Yükləmələr (Downloads)</strong> bölməsinə düşür. Telefon qalereyasında görünməsi üçün endirilən faylı açaraq <strong>Paylaş / Qalereyada saxla</strong> seçə bilərsən.
       </div>
 
       <div id="progressWrap" class="progress-wrap">
@@ -410,7 +439,6 @@
     let isExporting = false;
     let animId = null;
 
-    // Hazır Presetlər
     document.querySelectorAll(".preset-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
@@ -458,6 +486,7 @@
         canvas.height = video.videoHeight;
         dropzone.style.display = "none";
         studio.style.display = "block";
+        video.muted = true;
         video.play();
         renderLoop();
       };
@@ -522,7 +551,7 @@
       ctx.restore();
 
       if (!fullMode) {
-        ctx.fillStyle = "#00f2ea";
+        ctx.fillStyle = "#ff1e8a";
         ctx.fillRect(splitX - 1, 0, 2, h);
       }
     }
@@ -534,26 +563,37 @@
       animId = requestAnimationFrame(renderLoop);
     }
 
-    // 3. 60 FPS Yüksək Bitrate-lə Export və Endirmə
+    // 3. 60 FPS + Səs Axını ilə Export və Endirmə
     exportBtn.addEventListener("click", async () => {
       if (isExporting) return;
       isExporting = true;
       exportBtn.disabled = true;
       progressWrap.style.display = "block";
-      statusText.textContent = "60 FPS Ultra-Crisp render gedir, səhifəni bağlamayın...";
+      statusText.textContent = "60 FPS səslə render hazırlanır, səhifəni bağlamayın...";
 
       video.pause();
       video.loop = false;
+      video.muted = false;
       video.currentTime = 0;
 
       await new Promise((r) => (video.onseeked = r));
 
-      const stream = canvas.captureStream(60);
-      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
+      const videoStream = canvas.captureStream(60);
+      const combinedTracks = [...videoStream.getVideoTracks()];
+
+      if (typeof video.captureStream === "function") {
+        const srcStream = video.captureStream();
+        combinedTracks.push(...srcStream.getAudioTracks());
+      }
+
+      const finalStream = new MediaStream(combinedTracks);
+      const mimeType = MediaRecorder.isTypeSupported("video/webm;codecs=vp9,opus")
+        ? "video/webm;codecs=vp9,opus"
+        : MediaRecorder.isTypeSupported("video/webm;codecs=vp9")
         ? "video/webm;codecs=vp9"
         : "video/webm";
 
-      const recorder = new MediaRecorder(stream, {
+      const recorder = new MediaRecorder(finalStream, {
         mimeType,
         videoBitsPerSecond: 24_000_000
       });
@@ -571,21 +611,22 @@
 
         isExporting = false;
         exportBtn.disabled = false;
+        video.muted = true;
         video.loop = true;
         video.play();
         progressFill.style.width = "100%";
-        statusText.textContent = "Hazırdır! Video cihazınıza endirildi.";
+        statusText.textContent = "Hazırdır! Səsli video cihazınıza endirildi.";
       };
 
       recorder.start();
-      video.play();
+      await video.play().catch(() => {});
 
       const trackProgress = () => {
         if (!isExporting) return;
         drawProcessedFrame(true);
-        const pct = Math.min(100, Math.round((video.currentTime / video.duration) * 100));
+        const pct = Math.min(100, Math.round((video.currentTime / (video.duration || 1)) * 100));
         progressFill.style.width = pct + "%";
-        statusText.textContent = `Emal olunur: ${pct}% (60 FPS • 24 Mbps)`;
+        statusText.textContent = `Emal olunur: ${pct}% (60 FPS • Səs daxil)`;
 
         if (video.ended) {
           recorder.stop();
