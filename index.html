@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S2G Motorsport 3D — Simulator & Tuning Garage</title>
+  <title>CARSNASIRLI — 3D Car Simulator &amp; Tuning</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
-      --bg-deep: #05010A;
-      --bg-card: #120424;
-      --neon-purple: #9D00FF;
-      --neon-pink: #FF0099;
-      --neon-magenta: #F000FF;
-      --text-main: #FFFFFF;
-      --text-sub: #E0B0FF;
+      --candy-red: #ff003c;
+      --candy-deep: #b80028;
+      --candy-glow: #ff4d79;
+      --bg-dark: #140207;
+      --bg-panel: #24050d;
+      --text-white: #ffffff;
+      --text-soft: #ffc2d1;
     }
 
     * {
@@ -25,8 +25,8 @@
     }
 
     body {
-      background: var(--bg-deep);
-      color: var(--text-main);
+      background: var(--bg-dark);
+      color: var(--text-white);
       overflow: hidden;
       width: 100vw;
       height: 100vh;
@@ -53,12 +53,13 @@
     }
 
     .brand-logo {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 900;
-      letter-spacing: 2px;
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--text-white), var(--candy-glow), var(--candy-red));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 22px rgba(255, 0, 60, 0.35);
       pointer-events: auto;
     }
 
@@ -71,16 +72,17 @@
     }
 
     .pill {
-      background: rgba(18, 4, 36, 0.9);
-      border: 1px solid var(--neon-purple);
+      background: rgba(36, 5, 13, 0.92);
+      border: 1px solid var(--candy-red);
       padding: 7px 13px;
       border-radius: 11px;
       font-weight: 700;
       font-size: 13px;
+      box-shadow: 0 0 16px rgba(255, 0, 60, 0.18);
     }
 
     .pill span {
-      color: var(--neon-pink);
+      color: var(--candy-glow);
     }
 
     #garage-ui {
@@ -96,17 +98,17 @@
     }
 
     .panel {
-      width: 315px;
+      width: 312px;
       max-width: 44vw;
       max-height: 100%;
       overflow-y: auto;
-      background: rgba(18, 4, 36, 0.86);
+      background: rgba(36, 5, 13, 0.86);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(157, 0, 255, 0.55);
+      border: 1px solid rgba(255, 0, 60, 0.52);
       border-radius: 16px;
       padding: 14px;
       pointer-events: auto;
-      box-shadow: 0 0 28px rgba(5, 1, 10, 0.9);
+      box-shadow: 0 0 30px rgba(20, 2, 7, 0.92);
     }
 
     .panel::-webkit-scrollbar {
@@ -114,13 +116,13 @@
     }
 
     .panel::-webkit-scrollbar-thumb {
-      background: var(--neon-purple);
+      background: var(--candy-red);
       border-radius: 4px;
     }
 
     .panel h2 {
       font-size: 14px;
-      color: var(--neon-magenta);
+      color: var(--candy-glow);
       margin-bottom: 9px;
       text-transform: uppercase;
       letter-spacing: 1px;
@@ -130,12 +132,16 @@
       width: 100%;
       padding: 8px 11px;
       border-radius: 8px;
-      border: 1px solid var(--neon-purple);
-      background: rgba(5, 1, 10, 0.85);
-      color: var(--text-main);
+      border: 1px solid var(--candy-deep);
+      background: rgba(20, 2, 7, 0.88);
+      color: var(--text-white);
       margin-bottom: 9px;
       outline: none;
       font-size: 13px;
+    }
+
+    .search-input:focus {
+      border-color: var(--candy-red);
     }
 
     .car-list {
@@ -149,16 +155,16 @@
     .car-item {
       padding: 8px 10px;
       border-radius: 9px;
-      background: rgba(5, 1, 10, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(20, 2, 7, 0.78);
+      border: 1px solid rgba(255, 77, 121, 0.12);
       cursor: pointer;
       transition: 0.18s;
     }
 
     .car-item:hover,
     .car-item.active {
-      border-color: var(--neon-pink);
-      background: rgba(157, 0, 255, 0.28);
+      border-color: var(--candy-red);
+      background: rgba(255, 0, 60, 0.24);
     }
 
     .car-title {
@@ -168,17 +174,17 @@
 
     .car-meta {
       font-size: 11px;
-      color: var(--text-sub);
+      color: var(--text-soft);
       display: flex;
       justify-content: space-between;
       margin-top: 2px;
     }
 
-    .rarity-Secret { color: #FF0099; font-weight: bold; }
+    .rarity-Secret { color: #ff2a6d; font-weight: bold; }
     .rarity-Legendary { color: #ffbe0b; font-weight: bold; }
-    .rarity-Epic { color: #F000FF; font-weight: bold; }
-    .rarity-Rare { color: #00b4d8; font-weight: bold; }
-    .rarity-Common { color: #adb5bd; }
+    .rarity-Epic { color: #ff758f; font-weight: bold; }
+    .rarity-Rare { color: #ffccd5; font-weight: bold; }
+    .rarity-Common { color: #e5b3bd; }
 
     .control-group {
       margin-bottom: 11px;
@@ -188,13 +194,13 @@
       display: flex;
       justify-content: space-between;
       font-size: 12px;
-      color: var(--text-sub);
+      color: var(--text-soft);
       margin-bottom: 4px;
     }
 
     input[type="range"] {
       width: 100%;
-      accent-color: var(--neon-pink);
+      accent-color: var(--candy-red);
       cursor: pointer;
     }
 
@@ -212,21 +218,21 @@
       width: 100%;
       padding: 8px 10px;
       border-radius: 9px;
-      border: 1px solid var(--neon-purple);
-      background: rgba(5, 1, 10, 0.9);
-      color: var(--text-main);
+      border: 1px solid var(--candy-deep);
+      background: rgba(20, 2, 7, 0.92);
+      color: var(--text-white);
       font-weight: 700;
       font-size: 12.5px;
       cursor: pointer;
     }
 
     .btn-primary {
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+      background: linear-gradient(90deg, var(--candy-deep), var(--candy-red), var(--candy-glow));
       border: none;
       font-size: 14px;
       padding: 12px;
       margin-top: 6px;
-      box-shadow: 0 0 22px rgba(255, 0, 153, 0.45);
+      box-shadow: 0 0 24px rgba(255, 0, 60, 0.45);
     }
 
     .btn-primary:hover {
@@ -240,14 +246,14 @@
     .stat-bar-bg {
       width: 100%;
       height: 6px;
-      background: #05010A;
+      background: #140207;
       border-radius: 4px;
       overflow: hidden;
     }
 
     .stat-bar-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink));
+      background: linear-gradient(90deg, var(--candy-deep), var(--candy-red), var(--candy-glow));
       transition: 0.2s;
     }
 
@@ -263,31 +269,31 @@
       position: fixed;
       top: 68px;
       left: 20px;
-      background: rgba(18, 4, 36, 0.88);
-      border: 1px solid var(--neon-magenta);
+      background: rgba(36, 5, 13, 0.92);
+      border: 1px solid var(--candy-red);
       padding: 7px 13px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
-      color: var(--text-sub);
+      color: var(--text-soft);
     }
 
     .hud-controls-help {
       position: fixed;
       bottom: 18px;
       left: 18px;
-      background: rgba(18, 4, 36, 0.9);
-      border: 1px solid var(--neon-purple);
+      background: rgba(36, 5, 13, 0.92);
+      border: 1px solid var(--candy-red);
       padding: 11px 14px;
       border-radius: 12px;
       font-size: 12px;
       line-height: 1.65;
-      color: var(--text-sub);
+      color: var(--text-soft);
     }
 
     .hud-controls-help b {
       color: #fff;
-      background: rgba(157, 0, 255, 0.35);
+      background: rgba(255, 0, 60, 0.35);
       padding: 1px 6px;
       border-radius: 4px;
     }
@@ -297,11 +303,12 @@
       bottom: 18px;
       right: 18px;
       width: 205px;
-      background: rgba(18, 4, 36, 0.92);
-      border: 2px solid var(--neon-pink);
+      background: rgba(36, 5, 13, 0.94);
+      border: 2px solid var(--candy-red);
       border-radius: 16px;
       padding: 14px;
       text-align: right;
+      box-shadow: 0 0 22px rgba(255, 0, 60, 0.25);
     }
 
     .speed-val {
@@ -312,7 +319,7 @@
 
     .speed-unit {
       font-size: 12px;
-      color: var(--neon-magenta);
+      color: var(--candy-glow);
       letter-spacing: 2px;
     }
 
@@ -321,7 +328,7 @@
       margin-top: 6px;
       padding: 3px 10px;
       border-radius: 8px;
-      background: var(--neon-purple);
+      background: var(--candy-red);
       font-weight: 900;
       font-size: 14px;
     }
@@ -329,7 +336,7 @@
     .nitro-bar {
       width: 100%;
       height: 7px;
-      background: #05010A;
+      background: #140207;
       border-radius: 4px;
       margin-top: 8px;
       overflow: hidden;
@@ -338,7 +345,7 @@
     .nitro-fill {
       width: 100%;
       height: 100%;
-      background: linear-gradient(90deg, #00f5d4, var(--neon-pink));
+      background: linear-gradient(90deg, var(--candy-red), #ff9ebb);
     }
 
     .drift-banner {
@@ -348,15 +355,15 @@
       transform: translateX(-50%);
       font-size: 24px;
       font-weight: 900;
-      color: var(--neon-pink);
-      text-shadow: 0 0 18px var(--neon-magenta);
+      color: var(--candy-glow);
+      text-shadow: 0 0 18px var(--candy-red);
       display: none;
     }
 
     .back-btn {
       pointer-events: auto;
-      background: rgba(18, 4, 36, 0.92);
-      border: 1px solid var(--neon-pink);
+      background: rgba(36, 5, 13, 0.94);
+      border: 1px solid var(--candy-red);
       color: #fff;
       padding: 7px 13px;
       border-radius: 10px;
@@ -368,7 +375,7 @@
 </head>
 <body>
   <div class="top-bar">
-    <div class="brand-logo">S2G MOTORSPORT 3D</div>
+    <div class="brand-logo">CARSNASIRLI</div>
     <div class="stats-box">
       <div class="pill">Balans: <span id="money-display">$5,000,000</span></div>
       <div class="pill">Drift: <span id="drift-total">0</span></div>
@@ -398,16 +405,16 @@
         <div class="stat-bar-bg"><div class="stat-bar-fill" id="stat-drift" style="width:70%"></div></div>
       </div>
 
-      <hr style="border-color: rgba(157,0,255,0.3); margin: 10px 0;" />
+      <hr style="border-color: rgba(255,0,60,0.35); margin: 10px 0;" />
       <h2>Modifikasiya Qarajı</h2>
 
       <div class="control-group">
-        <label><span>Kuzov Rəngi</span></label>
-        <input type="color" id="tune-color" value="#FF0099" oninput="applyTuning()" />
+        <label><span>Kuzov Rəngi (Candy Red)</span></label>
+        <input type="color" id="tune-color" value="#ff003c" oninput="applyTuning()" />
       </div>
       <div class="control-group">
-        <label><span>Neon Alt İşıq</span></label>
-        <input type="color" id="tune-neon" value="#00f5d4" oninput="applyTuning()" />
+        <label><span>Alt İşıq (Underglow)</span></label>
+        <input type="color" id="tune-neon" value="#ff4d79" oninput="applyTuning()" />
       </div>
       <div class="control-group">
         <label><span>Spoyler</span></label>
@@ -422,7 +429,7 @@
         <input type="range" id="tune-susp" min="-0.16" max="0.14" step="0.01" value="0" oninput="applyTuning()" />
       </div>
       <div class="control-group">
-        <label><span>Təkər Əyilməsi (Camber)</span><span id="val-camber">1°</span></label>
+        <label><span>Təkər Əyilməsi (Camber)</span><span id="val-camber">2°</span></label>
         <input type="range" id="tune-camber" min="0" max="0.24" step="0.01" value="0.04" oninput="applyTuning()" />
       </div>
       <div class="control-group">
@@ -435,14 +442,14 @@
         </select>
       </div>
 
-      <hr style="border-color: rgba(157,0,255,0.3); margin: 10px 0;" />
+      <hr style="border-color: rgba(255,0,60,0.35); margin: 10px 0;" />
       <h2>Xəritə Seçimi</h2>
       <div class="control-group">
         <select id="map-select">
-          <option value="neon_city">S2G Neon Şəhər Xəritəsi</option>
-          <option value="drift_arena">Drift Arenası & Dairəvi Yol</option>
+          <option value="candy_city">CARSNASIRLI Candy Şəhər Xəritəsi</option>
+          <option value="drift_arena">Drift Arenası &amp; Dairəvi Yol</option>
           <option value="highway">Magistral Tras (450+ km/h)</option>
-          <option value="sunset_forest">Gün Batımı Şəhər & Tras</option>
+          <option value="sunset_track">Gün Batımı Tras &amp; Rampa</option>
         </select>
       </div>
 
@@ -451,10 +458,10 @@
   </div>
 
   <div id="drive-hud">
-    <div class="map-badge" id="active-map-badge">Xəritə: S2G Neon Şəhər Xəritəsi</div>
+    <div class="map-badge" id="active-map-badge">Xəritə: CARSNASIRLI Candy Şəhər Xəritəsi</div>
     <div class="drift-banner" id="drift-banner">DRIFT: +0</div>
     <div class="hud-controls-help">
-      <b>W A S D</b> / <b>Oxlar</b> — Sürmək & Dönmək<br>
+      <b>W A S D</b> / <b>Oxlar</b> — Sürmək &amp; Dönmək<br>
       <b>SPACE</b> — Drift (Əl əyləci)<br>
       <b>SHIFT</b> — Nitro (NOS)<br>
       <b>C</b> — Kamera | <b>L</b> — Faralar | <b>R</b> — Mərkəzə qaytar
@@ -469,16 +476,16 @@
 
   <script>
     const CARS_DATABASE = [
-      { id: 1, brand: "Mercedes-Maybach", model: "S680 V12", year: 2024, bodyType: "sedan", rarity: "Legendary", price: 295000, defaultColor: "#FF0099", stats: { topSpeed: 260, accel: 85, handling: 78, driftFactor: 0.55 } },
-      { id: 2, brand: "Mercedes-Maybach", model: "SL 680 Monogram", year: 2026, bodyType: "coupe", rarity: "Secret", price: 380000, defaultColor: "#F000FF", stats: { topSpeed: 295, accel: 91, handling: 88, driftFactor: 0.68 } },
-      { id: 3, brand: "Maserati", model: "MC20 Cielo", year: 2023, bodyType: "hypercar", rarity: "Legendary", price: 280000, defaultColor: "#00b4d8", stats: { topSpeed: 325, accel: 94, handling: 94, driftFactor: 0.70 } },
-      { id: 4, brand: "Cadillac", model: "Escalade-V", year: 2024, bodyType: "suv", rarity: "Legendary", price: 175000, defaultColor: "#9D00FF", stats: { topSpeed: 250, accel: 88, handling: 70, driftFactor: 0.60 } },
-      { id: 5, brand: "Cadillac", model: "CT5-V Blackwing", year: 2023, bodyType: "sedan", rarity: "Epic", price: 112000, defaultColor: "#FF0099", stats: { topSpeed: 330, accel: 90, handling: 88, driftFactor: 0.82 } },
-      { id: 6, brand: "Lamborghini", model: "Revuelto V12", year: 2025, bodyType: "hypercar", rarity: "Legendary", price: 680000, defaultColor: "#ff5500", stats: { topSpeed: 350, accel: 98, handling: 96, driftFactor: 0.68 } },
+      { id: 1, brand: "Mercedes-Maybach", model: "S680 V12", year: 2024, bodyType: "sedan", rarity: "Legendary", price: 295000, defaultColor: "#ff003c", stats: { topSpeed: 260, accel: 85, handling: 78, driftFactor: 0.55 } },
+      { id: 2, brand: "Mercedes-Maybach", model: "SL 680 Monogram", year: 2026, bodyType: "coupe", rarity: "Secret", price: 380000, defaultColor: "#e10638", stats: { topSpeed: 295, accel: 91, handling: 88, driftFactor: 0.68 } },
+      { id: 3, brand: "Maserati", model: "MC20 Cielo", year: 2023, bodyType: "hypercar", rarity: "Legendary", price: 280000, defaultColor: "#ff1e56", stats: { topSpeed: 325, accel: 94, handling: 94, driftFactor: 0.70 } },
+      { id: 4, brand: "Cadillac", model: "Escalade-V", year: 2024, bodyType: "suv", rarity: "Legendary", price: 175000, defaultColor: "#b80028", stats: { topSpeed: 250, accel: 88, handling: 70, driftFactor: 0.60 } },
+      { id: 5, brand: "Cadillac", model: "CT5-V Blackwing", year: 2023, bodyType: "sedan", rarity: "Epic", price: 112000, defaultColor: "#ff003c", stats: { topSpeed: 330, accel: 90, handling: 88, driftFactor: 0.82 } },
+      { id: 6, brand: "Lamborghini", model: "Revuelto V12", year: 2025, bodyType: "hypercar", rarity: "Legendary", price: 680000, defaultColor: "#ff2a55", stats: { topSpeed: 350, accel: 98, handling: 96, driftFactor: 0.68 } },
       { id: 7, brand: "Ferrari", model: "F80 Hypercar", year: 2026, bodyType: "hypercar", rarity: "Secret", price: 3900000, defaultColor: "#d90429", stats: { topSpeed: 350, accel: 99, handling: 99, driftFactor: 0.68 } },
-      { id: 8, brand: "Bugatti", model: "Tourbillon V16", year: 2026, bodyType: "hypercar", rarity: "Secret", price: 4600000, defaultColor: "#9D00FF", stats: { topSpeed: 445, accel: 100, handling: 95, driftFactor: 0.58 } },
-      { id: 9, brand: "BMW", model: "M5 CS (F90)", year: 2022, bodyType: "sedan", rarity: "Epic", price: 155000, defaultColor: "#00f5d4", stats: { topSpeed: 305, accel: 94, handling: 90, driftFactor: 0.76 } },
-      { id: 10, brand: "Porsche", model: "911 GT3 RS", year: 2024, bodyType: "coupe", rarity: "Legendary", price: 320000, defaultColor: "#FF0099", stats: { topSpeed: 296, accel: 94, handling: 99, driftFactor: 0.70 } }
+      { id: 8, brand: "Bugatti", model: "Tourbillon V16", year: 2026, bodyType: "hypercar", rarity: "Secret", price: 4600000, defaultColor: "#ff003c", stats: { topSpeed: 445, accel: 100, handling: 95, driftFactor: 0.58 } },
+      { id: 9, brand: "BMW", model: "M5 CS (F90)", year: 2022, bodyType: "sedan", rarity: "Epic", price: 155000, defaultColor: "#c9184a", stats: { topSpeed: 305, accel: 94, handling: 90, driftFactor: 0.76 } },
+      { id: 10, brand: "Porsche", model: "911 GT3 RS", year: 2024, bodyType: "coupe", rarity: "Legendary", price: 320000, defaultColor: "#ff003c", stats: { topSpeed: 296, accel: 94, handling: 99, driftFactor: 0.70 } }
     ];
 
     let selectedCar = CARS_DATABASE[0];
@@ -487,21 +494,23 @@
     let totalDriftScore = 0;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 2000);
+    scene.background = new THREE.Color(0x26050e);
+
+    const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.1, 2500);
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     document.body.appendChild(renderer.domElement);
 
-    const hemiLight = new THREE.HemisphereLight(0xf3e8ff, 0x1e0836, 1.05);
+    const hemiLight = new THREE.HemisphereLight(0xffe5ec, 0x3b0714, 1.35);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.35);
-    dirLight.position.set(28, 45, 32);
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    dirLight.position.set(25, 45, 30);
     scene.add(dirLight);
 
-    const rimLight = new THREE.PointLight(0xFF0099, 2.2, 35);
-    rimLight.position.set(-6, 4, -5);
-    scene.add(rimLight);
+    const candySpot = new THREE.PointLight(0xff003c, 3.2, 42);
+    candySpot.position.set(-5, 4.5, 5);
+    scene.add(candySpot);
 
     const worldGroup = new THREE.Group();
     scene.add(worldGroup);
@@ -519,54 +528,54 @@
       exhaustFlames = [];
 
       const colorHex = document.getElementById("tune-color").value || carData.defaultColor;
-      bodyMaterial = new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.65, roughness: 0.22 });
-      const glassMat = new THREE.MeshStandardMaterial({ color: 0x160b29, metalness: 0.85, roughness: 0.12 });
-      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1a1a22, roughness: 0.55 });
-      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, metalness: 0.9, roughness: 0.15 });
+      bodyMaterial = new THREE.MeshStandardMaterial({ color: colorHex, metalness: 0.65, roughness: 0.2 });
+      const glassMat = new THREE.MeshStandardMaterial({ color: 0x2b0712, metalness: 0.8, roughness: 0.14 });
+      const darkMat = new THREE.MeshStandardMaterial({ color: 0x1e181b, roughness: 0.5 });
+      const chromeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.88, roughness: 0.16 });
 
-      let length = 4.6, width = 1.96, height = 0.66, cabinH = 0.54, cabinL = 2.25, cabinZ = -0.1;
+      let length = 4.7, width = 2.02, height = 0.68, cabinH = 0.56, cabinL = 2.3, cabinZ = -0.1;
       if (carData.bodyType === "suv") {
-        height = 0.84; cabinH = 0.70; cabinL = 3.0; cabinZ = -0.25; length = 4.8;
+        height = 0.86; cabinH = 0.72; cabinL = 3.05; cabinZ = -0.25; length = 4.9;
       } else if (carData.bodyType === "hypercar") {
-        height = 0.52; cabinH = 0.42; cabinL = 1.9; width = 2.08; length = 4.55;
+        height = 0.54; cabinH = 0.44; cabinL = 1.95; width = 2.12; length = 4.65;
       } else if (carData.bodyType === "coupe") {
-        height = 0.58; cabinH = 0.48; cabinL = 2.0;
+        height = 0.60; cabinH = 0.50; cabinL = 2.05;
       }
 
       bodyMesh = new THREE.Mesh(new THREE.BoxGeometry(width, height, length), bodyMaterial);
-      bodyMesh.position.y = 0.66;
+      bodyMesh.position.y = 0.68;
       carGroup.add(bodyMesh);
 
       cabinMesh = new THREE.Mesh(new THREE.BoxGeometry(width * 0.84, cabinH, cabinL), glassMat);
-      cabinMesh.position.set(0, 0.66 + height / 2 + cabinH / 2 - 0.04, cabinZ);
+      cabinMesh.position.set(0, 0.68 + height / 2 + cabinH / 2 - 0.04, cabinZ);
       carGroup.add(cabinMesh);
 
-      const hoodAccent = new THREE.Mesh(new THREE.BoxGeometry(width * 0.36, 0.04, length * 0.36), chromeMat);
-      hoodAccent.position.set(0, 0.66 + height / 2 + 0.01, length * 0.28);
+      const hoodAccent = new THREE.Mesh(new THREE.BoxGeometry(width * 0.42, 0.05, length * 0.38), chromeMat);
+      hoodAccent.position.set(0, 0.68 + height / 2 + 0.02, length * 0.27);
       carGroup.add(hoodAccent);
 
-      const grille = new THREE.Mesh(new THREE.BoxGeometry(width * 0.58, height * 0.48, 0.09), chromeMat);
-      grille.position.set(0, 0.63, length / 2 + 0.02);
+      const grille = new THREE.Mesh(new THREE.BoxGeometry(width * 0.60, height * 0.5, 0.1), chromeMat);
+      grille.position.set(0, 0.65, length / 2 + 0.02);
       carGroup.add(grille);
 
-      const hlGeo = new THREE.BoxGeometry(0.42, 0.15, 0.09);
+      const hlGeo = new THREE.BoxGeometry(0.45, 0.16, 0.1);
       const hlMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      const tlMat = new THREE.MeshBasicMaterial({ color: 0xff0033 });
+      const tlMat = new THREE.MeshBasicMaterial({ color: 0xff003c });
 
       [-width * 0.34, width * 0.34].forEach((xPos) => {
         const hl = new THREE.Mesh(hlGeo, hlMat);
-        hl.position.set(xPos, 0.68, length / 2 + 0.02);
+        hl.position.set(xPos, 0.70, length / 2 + 0.02);
         carGroup.add(hl);
         headlights.push(hl);
 
         const tl = new THREE.Mesh(hlGeo, tlMat);
-        tl.position.set(xPos, 0.70, -length / 2 - 0.02);
+        tl.position.set(xPos, 0.72, -length / 2 - 0.02);
         carGroup.add(tl);
         taillights.push(tl);
 
-        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.75, 8), new THREE.MeshBasicMaterial({ color: 0x00f5d4 }));
+        const flame = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.8, 8), new THREE.MeshBasicMaterial({ color: 0xff4d79 }));
         flame.rotation.x = -Math.PI / 2;
-        flame.position.set(xPos * 0.72, 0.42, -length / 2 - 0.38);
+        flame.position.set(xPos * 0.72, 0.44, -length / 2 - 0.4);
         flame.visible = false;
         carGroup.add(flame);
         exhaustFlames.push(flame);
@@ -574,34 +583,34 @@
 
       const neonHex = document.getElementById("tune-neon").value;
       underglowMesh = new THREE.Mesh(
-        new THREE.PlaneGeometry(width * 0.88, length * 0.78),
-        new THREE.MeshBasicMaterial({ color: neonHex, transparent: true, opacity: 0.45, side: THREE.DoubleSide })
+        new THREE.PlaneGeometry(width * 0.92, length * 0.82),
+        new THREE.MeshBasicMaterial({ color: neonHex, transparent: true, opacity: 0.55, side: THREE.DoubleSide })
       );
       underglowMesh.rotation.x = -Math.PI / 2;
       underglowMesh.position.y = 0.08;
       carGroup.add(underglowMesh);
 
       spoilerMesh = new THREE.Group();
-      spoilerMesh.position.set(0, 0.66 + height / 2, -length / 2 + 0.25);
+      spoilerMesh.position.set(0, 0.68 + height / 2, -length / 2 + 0.25);
       carGroup.add(spoilerMesh);
 
-      neonLight = new THREE.PointLight(neonHex, 2.8, 8);
-      neonLight.position.set(0, 0.35, 0);
+      neonLight = new THREE.PointLight(neonHex, 3.0, 9);
+      neonLight.position.set(0, 0.4, 0);
       carGroup.add(neonLight);
 
-      const wheelGeo = new THREE.CylinderGeometry(0.40, 0.40, 0.30, 22);
+      const wheelGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.32, 24);
       wheelGeo.rotateZ(Math.PI / 2);
 
       [
-        [-width / 2 - 0.03, 0.40, length * 0.31],
-        [width / 2 + 0.03, 0.40, length * 0.31],
-        [-width / 2 - 0.03, 0.40, -length * 0.31],
-        [width / 2 + 0.03, 0.40, -length * 0.31]
+        [-width / 2 - 0.04, 0.42, length * 0.31],
+        [width / 2 + 0.04, 0.42, length * 0.31],
+        [-width / 2 - 0.04, 0.42, -length * 0.31],
+        [width / 2 + 0.04, 0.42, -length * 0.31]
       ].forEach((pos, idx) => {
         const wGroup = new THREE.Group();
         wGroup.position.set(...pos);
         const wMesh = new THREE.Mesh(wheelGeo, darkMat);
-        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.32, 14), chromeMat);
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.34, 16), chromeMat);
         rim.rotation.z = Math.PI / 2;
         wMesh.add(rim);
         wGroup.add(wMesh);
@@ -614,4 +623,354 @@
 
     function applyTuning() {
       if (!bodyMesh) return;
-      const color
+      const colorVal = document.getElementById("tune-color").value;
+      const neonVal = document.getElementById("tune-neon").value;
+      bodyMaterial.color.set(colorVal);
+      neonLight.color.set(neonVal);
+      if (underglowMesh) underglowMesh.material.color.set(neonVal);
+
+      const spoilerType = document.getElementById("tune-spoiler").value;
+      const susp = parseFloat(document.getElementById("tune-susp").value);
+      const camber = parseFloat(document.getElementById("tune-camber").value);
+      const stage = parseFloat(document.getElementById("tune-engine").value);
+
+      const baseH = selectedCar.bodyType === "suv" ? 0.86 : selectedCar.bodyType === "hypercar" ? 0.54 : 0.64;
+      bodyMesh.position.y = 0.68 + susp;
+      cabinMesh.position.y = 0.68 + baseH / 2 + (selectedCar.bodyType === "suv" ? 0.33 : 0.25) + susp;
+      document.getElementById("val-susp").innerText = susp < -0.05 ? "Low" : susp > 0.05 ? "Yüksək" : "Normal";
+
+      wheels.forEach((w) => {
+        w.mesh.rotation.z = w.side * camber;
+      });
+      document.getElementById("val-camber").innerText = Math.round(camber * 45) + "°";
+
+      while (spoilerMesh.children.length > 0) spoilerMesh.remove(spoilerMesh.children[0]);
+      spoilerMesh.position.y = 0.68 + baseH / 2 + susp;
+
+      const spMat = new THREE.MeshStandardMaterial({ color: 0x2b0914, metalness: 0.85, roughness: 0.2 });
+      if (spoilerType === "street") {
+        spoilerMesh.add(new THREE.Mesh(new THREE.BoxGeometry(1.82, 0.09, 0.25), spMat));
+      } else if (spoilerType === "gt") {
+        const wing = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.07, 0.36), spMat);
+        wing.position.y = 0.32;
+        const leg1 = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.32, 0.16), spMat);
+        leg1.position.set(-0.58, 0.16, 0);
+        const leg2 = leg1.clone();
+        leg2.position.x = 0.58;
+        spoilerMesh.add(wing, leg1, leg2);
+      }
+
+      const maxSpd = Math.round(selectedCar.stats.topSpeed * (1 + (stage - 1) * 0.45));
+      const acc = Math.min(100, Math.round(selectedCar.stats.accel * (1 + (stage - 1) * 0.2)));
+      const drf = Math.round(selectedCar.stats.driftFactor * 100);
+
+      document.getElementById("stat-speed-txt").innerText = maxSpd + " km/h";
+      document.getElementById("stat-speed").style.width = Math.min(100, (maxSpd / 480) * 100) + "%";
+      document.getElementById("stat-accel-txt").innerText = acc + "/100";
+      document.getElementById("stat-accel").style.width = acc + "%";
+      document.getElementById("stat-drift-txt").innerText = drf + "%";
+      document.getElementById("stat-drift").style.width = drf + "%";
+    }
+
+    function buildEnvironment(type) {
+      while (worldGroup.children.length > 0) worldGroup.remove(worldGroup.children[0]);
+      scene.fog = null;
+
+      if (type === "garage") {
+        scene.background = new THREE.Color(0x26050e);
+
+        const floor = new THREE.Mesh(
+          new THREE.CircleGeometry(35, 64),
+          new THREE.MeshStandardMaterial({ color: 0x380815, roughness: 0.6, metalness: 0.25 })
+        );
+        floor.rotation.x = -Math.PI / 2;
+        floor.position.y = -0.18;
+
+        const platform = new THREE.Mesh(
+          new THREE.CylinderGeometry(4.8, 5.1, 0.32, 64),
+          new THREE.MeshStandardMaterial({ color: 0x4d0b1d, metalness: 0.75, roughness: 0.2 })
+        );
+        platform.position.y = -0.14;
+
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(4.75, 4.98, 64),
+          new THREE.MeshBasicMaterial({ color: 0xff003c, side: THREE.DoubleSide })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.02;
+
+        const outerRing = new THREE.Mesh(
+          new THREE.RingGeometry(9.2, 9.42, 64),
+          new THREE.MeshBasicMaterial({ color: 0xff4d79, side: THREE.DoubleSide })
+        );
+        outerRing.rotation.x = -Math.PI / 2;
+        outerRing.position.y = -0.15;
+
+        worldGroup.add(floor, platform, ring, outerRing);
+        return;
+      }
+
+      let skyColor = 0x1c040b, roadColor = 0x241419, accentColor = 0xff003c;
+      if (type === "sunset_track") { skyColor = 0x420b1c; roadColor = 0x2b161d; accentColor = 0xff4d79; }
+      if (type === "drift_arena") { skyColor = 0x21040d; roadColor = 0x26151c; accentColor = 0xff003c; }
+      if (type === "highway") { skyColor = 0x140308; roadColor = 0x1e1116; accentColor = 0xff758f; }
+
+      scene.background = new THREE.Color(skyColor);
+      scene.fog = new THREE.FogExp2(skyColor, 0.0016);
+
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(3400, 3400),
+        new THREE.MeshStandardMaterial({ color: roadColor, roughness: 0.72 })
+      );
+      ground.rotation.x = -Math.PI / 2;
+
+      const grid = new THREE.GridHelper(3400, 170, accentColor, 0x5c0c21);
+      grid.position.y = 0.02;
+
+      const mainRoadX = new THREE.Mesh(
+        new THREE.PlaneGeometry(3400, 20),
+        new THREE.MeshStandardMaterial({ color: 0x361b24, roughness: 0.55 })
+      );
+      mainRoadX.rotation.x = -Math.PI / 2;
+      mainRoadX.position.y = 0.03;
+
+      const mainRoadZ = new THREE.Mesh(
+        new THREE.PlaneGeometry(20, 3400),
+        new THREE.MeshStandardMaterial({ color: 0x361b24, roughness: 0.55 })
+      );
+      mainRoadZ.rotation.x = -Math.PI / 2;
+      mainRoadZ.position.y = 0.03;
+
+      const centerLineMat = new THREE.MeshBasicMaterial({ color: 0xffe5ec });
+      for (let i = -300; i <= 300; i += 24) {
+        if (Math.abs(i) < 12) continue;
+        const dashZ = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 8), centerLineMat);
+        dashZ.rotation.x = -Math.PI / 2;
+        dashZ.position.set(0, 0.05, i);
+
+        const dashX = new THREE.Mesh(new THREE.PlaneGeometry(8, 0.4), centerLineMat);
+        dashX.rotation.x = -Math.PI / 2;
+        dashX.position.set(i, 0.05, 0);
+        worldGroup.add(dashZ, dashX);
+      }
+
+      worldGroup.add(ground, grid, mainRoadX, mainRoadZ);
+
+      const buildingMat = new THREE.MeshStandardMaterial({ color: 0x3d0917, metalness: 0.5, roughness: 0.35 });
+      const neonEdgeMat = new THREE.MeshBasicMaterial({ color: accentColor });
+
+      for (let i = 0; i < 85; i++) {
+        const bx = (Math.random() - 0.5) * 900;
+        const bz = (Math.random() - 0.5) * 900;
+        if (Math.abs(bx) < 24 || Math.abs(bz) < 24) continue;
+        const bh = 14 + Math.random() * 44;
+        const bMesh = new THREE.Mesh(new THREE.BoxGeometry(16, bh, 16), buildingMat);
+        bMesh.position.set(bx, bh / 2, bz);
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(16.4, 0.75, 16.4), neonEdgeMat);
+        strip.position.set(bx, bh - 2, bz);
+        worldGroup.add(bMesh, strip);
+      }
+
+      const ramp = new THREE.Mesh(
+        new THREE.BoxGeometry(14, 2.4, 18),
+        new THREE.MeshStandardMaterial({ color: accentColor, roughness: 0.35 })
+      );
+      ramp.position.set(0, 1.2, 55);
+      ramp.rotation.x = -0.14;
+      worldGroup.add(ramp);
+    }
+
+    const keys = {};
+    let lightsOn = true, camMode = 0;
+
+    window.addEventListener("keydown", (e) => {
+      keys[e.code] = true;
+      if (gameMode === "drive") {
+        if (e.code === "KeyC") camMode = (camMode + 1) % 3;
+        if (e.code === "KeyL") {
+          lightsOn = !lightsOn;
+          headlights.forEach((h) => (h.visible = lightsOn));
+        }
+        if (e.code === "KeyR") {
+          carState.speed = 0;
+          carGroup.position.set(0, 0, 0);
+          carGroup.rotation.set(0, carState.heading, 0);
+        }
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      keys[e.code] = false;
+    });
+
+    const carState = { speed: 0, heading: 0, driftAngle: 0, steerAngle: 0, nitro: 100, sessionDrift: 0 };
+
+    function updatePhysics(dt) {
+      if (gameMode === "garage") {
+        carGroup.rotation.y += 0.45 * dt;
+        camera.position.set(4.9, 2.25, 5.4);
+        camera.lookAt(0, 0.85, 0);
+        return;
+      }
+
+      const stage = parseFloat(document.getElementById("tune-engine").value);
+      const maxSpeedKmh = selectedCar.stats.topSpeed * (1 + (stage - 1) * 0.45);
+      const maxSpeedMs = maxSpeedKmh / 3.6;
+      const accelPower = (selectedCar.stats.accel / 100) * 34 * stage;
+      const driftAbility = selectedCar.stats.driftFactor;
+
+      const forward = keys["KeyW"] || keys["ArrowUp"];
+      const backward = keys["KeyS"] || keys["ArrowDown"];
+      const left = keys["KeyA"] || keys["ArrowLeft"];
+      const right = keys["KeyD"] || keys["ArrowRight"];
+      const handbrake = keys["Space"];
+      const nitroActive = (keys["ShiftLeft"] || keys["ShiftRight"]) && carState.nitro > 1 && forward;
+
+      if (nitroActive) {
+        carState.nitro = Math.max(0, carState.nitro - 28 * dt);
+        exhaustFlames.forEach((f) => (f.visible = true));
+      } else {
+        carState.nitro = Math.min(100, carState.nitro + 12 * dt);
+        exhaustFlames.forEach((f) => (f.visible = false));
+      }
+
+      const boost = nitroActive ? 1.45 : 1.0;
+      if (forward) carState.speed += accelPower * boost * dt;
+      else if (backward) carState.speed -= (carState.speed > 1 ? 45 : accelPower * 0.65) * dt;
+      else carState.speed *= Math.pow(0.45, dt);
+
+      if (handbrake) carState.speed *= Math.pow(0.35, dt);
+      carState.speed = Math.max(-maxSpeedMs * 0.35, Math.min(maxSpeedMs * (nitroActive ? 1.2 : 1.0), carState.speed));
+
+      const targetSteer = (left ? 1 : 0) - (right ? 1 : 0);
+      carState.steerAngle += (targetSteer * 0.55 - carState.steerAngle) * 10 * dt;
+
+      if (Math.abs(carState.speed) > 0.5) {
+        const dir = carState.speed >= 0 ? 1 : -1;
+        carState.heading += carState.steerAngle * 2.2 * dir * Math.min(1, Math.abs(carState.speed) / 10) * dt;
+
+        if (handbrake && Math.abs(carState.speed) > 8 && Math.abs(targetSteer) > 0) {
+          carState.driftAngle += (targetSteer * driftAbility * 0.85 - carState.driftAngle) * 5 * dt;
+          const pts = Math.round(Math.abs(carState.speed) * 4 * dt);
+          carState.sessionDrift += pts;
+          totalDriftScore += pts;
+          balance += pts * 2;
+          document.getElementById("drift-banner").style.display = "block";
+          document.getElementById("drift-banner").innerText = "DRIFT: +" + carState.sessionDrift;
+          document.getElementById("drift-total").innerText = totalDriftScore.toLocaleString();
+          document.getElementById("money-display").innerText = "$" + balance.toLocaleString();
+        } else {
+          carState.driftAngle *= Math.pow(0.05, dt);
+          if (Math.abs(carState.driftAngle) < 0.05 && carState.sessionDrift > 0) {
+            carState.sessionDrift = 0;
+            document.getElementById("drift-banner").style.display = "none";
+          }
+        }
+      }
+
+      const moveAngle = carState.heading - carState.driftAngle * 0.45;
+      carGroup.position.x += Math.sin(moveAngle) * carState.speed * dt;
+      carGroup.position.z += Math.cos(moveAngle) * carState.speed * dt;
+      carGroup.rotation.y = carState.heading + carState.driftAngle * 0.55;
+
+      wheels.forEach((w) => {
+        w.mesh.rotation.x += carState.speed * dt * 2.5;
+        if (w.isFront) w.group.rotation.y = carState.steerAngle * 0.7;
+      });
+
+      taillights.forEach((tl) => tl.material.color.setHex(backward || handbrake ? 0xff4d79 : 0x800018));
+
+      const carPos = carGroup.position;
+      if (camMode === 0) {
+        const dist = 6.6 + (Math.abs(carState.speed) / maxSpeedMs) * 1.8;
+        camera.position.lerp(
+          new THREE.Vector3(carPos.x - Math.sin(carState.heading) * dist, 2.55, carPos.z - Math.cos(carState.heading) * dist),
+          10 * dt
+        );
+        camera.lookAt(carPos.x, 1.0, carPos.z);
+      } else if (camMode === 1) {
+        camera.position.set(carPos.x + Math.sin(carGroup.rotation.y) * 0.6, 1.35, carPos.z + Math.cos(carGroup.rotation.y) * 0.6);
+        camera.lookAt(carPos.x + Math.sin(carGroup.rotation.y) * 20, 1.1, carPos.z + Math.cos(carGroup.rotation.y) * 20);
+      } else {
+        camera.position.set(carPos.x - Math.sin(carGroup.rotation.y) * 0.2, 1.25, carPos.z - Math.cos(carGroup.rotation.y) * 0.2);
+        camera.lookAt(carPos.x + Math.sin(carGroup.rotation.y) * 20, 1.15, carPos.z + Math.cos(carGroup.rotation.y) * 20);
+      }
+
+      const kmh = Math.round(Math.abs(carState.speed) * 3.6);
+      document.getElementById("hud-speed").innerText = kmh;
+      document.getElementById("hud-nitro").style.width = carState.nitro + "%";
+      document.getElementById("hud-gear").innerText = carState.speed < -0.5 ? "R" : kmh > 0 ? Math.min(7, Math.floor(kmh / 55) + 1) : "N";
+    }
+
+    function renderCarList() {
+      const q = document.getElementById("car-search").value.toLowerCase();
+      const listEl = document.getElementById("car-list");
+      listEl.innerHTML = "";
+      CARS_DATABASE.filter((c) => `${c.brand} ${c.model} ${c.year}`.toLowerCase().includes(q)).forEach((car) => {
+        const div = document.createElement("div");
+        div.className = "car-item" + (selectedCar.id === car.id ? " active" : "");
+        div.innerHTML = `
+          <div class="car-title">${car.brand} ${car.model} (${car.year})</div>
+          <div class="car-meta"><span class="rarity-${car.rarity}">${car.rarity}</span><span>$${car.price.toLocaleString()}</span></div>
+        `;
+        div.onclick = () => selectCar(car);
+        listEl.appendChild(div);
+      });
+    }
+
+    function selectCar(car) {
+      selectedCar = car;
+      document.getElementById("selected-car-name").innerText = `${car.brand} ${car.model} (${car.year})`;
+      document.getElementById("tune-color").value = car.defaultColor;
+      renderCarList();
+      buildCar3D(car);
+    }
+
+    function switchMode(mode) {
+      gameMode = mode;
+      if (mode === "garage") {
+        document.getElementById("garage-ui").style.display = "flex";
+        document.getElementById("drive-hud").style.display = "none";
+        document.getElementById("btn-back-garage").style.display = "none";
+        carGroup.position.set(0, 0, 0);
+        carGroup.rotation.set(0, 0, 0);
+        carState.speed = 0;
+        buildEnvironment("garage");
+      } else {
+        const mapSelect = document.getElementById("map-select");
+        const mapName = mapSelect.options[mapSelect.selectedIndex].text;
+        document.getElementById("active-map-badge").innerText = "Xəritə: " + mapName;
+        document.getElementById("garage-ui").style.display = "none";
+        document.getElementById("drive-hud").style.display = "block";
+        document.getElementById("btn-back-garage").style.display = "inline-block";
+        carGroup.position.set(0, 0, 0);
+        carGroup.rotation.set(0, 0, 0);
+        carState.heading = 0;
+        carState.driftAngle = 0;
+        carState.speed = 0;
+        buildEnvironment(mapSelect.value);
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    let lastTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      updatePhysics(dt);
+      renderer.render(scene, camera);
+    }
+
+    renderCarList();
+    selectCar(selectedCar);
+    buildEnvironment("garage");
+    animate(performance.now());
+  </script>
+</body>
+</html>
